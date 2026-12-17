@@ -1,0 +1,17 @@
+*
+!Dockerfile
+!package.json
+!package-lock.json
+!prisma/schema.prisma
+!prisma/migrations/001_local/migration.sql
+!build.cjs
+!portable.cjs
+!main.ts
+!local.ts
+!memory.ts
+!dashboard.tsx
+!panel.tsx
+!ui.tsx
+!style.css
+!tailwind.config.cjs
+!index.html

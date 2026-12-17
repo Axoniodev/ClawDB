@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added a standalone Compose installation under `self-hosted/` with a local dashboard, scoped client keys and workspace backup and transfer tools.
+
 ## v0.1.0
 
 ### Added

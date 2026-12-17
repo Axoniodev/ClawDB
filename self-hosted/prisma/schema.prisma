@@ -1,0 +1,100 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String      @id @default(uuid()) @db.Uuid
+  email        String      @unique
+  passwordHash String
+  spaces       Workspace[]
+  sessions     Session[]
+
+  @@map("users")
+}
+
+model Session {
+  tokenHash String   @id
+  userId    String   @db.Uuid
+  owner     User     @relation(fields: [userId], references: [id])
+  expiresAt DateTime
+}
+
+model Workspace {
+  id       String             @id @default(uuid()) @db.Uuid
+  name     String
+  ownerId  String             @db.Uuid
+  owner    User               @relation(fields: [ownerId], references: [id])
+  keys     ApiKey[]
+  entries  AgentMemory[]
+  tasks    AgentCheckpoint[]
+  searches AgentMemoryQuery[]
+
+  @@map("workspaces")
+}
+
+model ApiKey {
+  id          String    @id @default(uuid()) @db.Uuid
+  workspaceId String    @db.Uuid
+  space       Workspace @relation(fields: [workspaceId], references: [id])
+  createdById String    @db.Uuid
+  keyHash     String    @unique
+  scopes      String[]
+  name        String
+  createdAt   DateTime  @default(now())
+  revokedAt   DateTime?
+}
+
+model AgentMemory {
+  workspaceId    String    @db.Uuid
+  space          Workspace @relation(fields: [workspaceId], references: [id])
+  id             String    @id @default(uuid()) @db.Uuid
+  scope          String
+  key            String
+  revision       Int
+  kind           String
+  content        String
+  validFrom      DateTime  @db.Timestamptz(3)
+  validTo        DateTime? @db.Timestamptz(3)
+  recordedAt     DateTime  @default(now()) @db.Timestamptz(3)
+  evidence       Json
+  entities       String[]
+  relations      Json
+  experience     Json?
+  confidence     Float
+  embedding      Float[]
+  embeddingModel String?
+  sourceIds      String[]  @db.Uuid
+
+  @@unique([workspaceId, scope, key, revision])
+  @@map("agent_memories")
+}
+
+model AgentCheckpoint {
+  workspaceId String    @db.Uuid
+  space       Workspace @relation(fields: [workspaceId], references: [id])
+  scope       String
+  taskId      String
+  revision    Int
+  state       Json
+  updatedAt   DateTime  @updatedAt
+
+  @@id([workspaceId, scope, taskId])
+  @@map("agent_checkpoints")
+}
+
+model AgentMemoryQuery {
+  id           String    @id @default(uuid()) @db.Uuid
+  workspaceId  String    @db.Uuid
+  space        Workspace @relation(fields: [workspaceId], references: [id])
+  scope        String
+  retrievedIds String[]  @db.Uuid
+  supportedIds String[]  @db.Uuid
+  rated        Boolean   @default(false)
+
+  @@index([workspaceId, scope])
+}
