@@ -1,0 +1,16 @@
+.env
+node_modules/
+*.dump
+*.backup
+*.jsonl
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+*.tar.gz
+proof.json
+memory.json
+__pycache__/
+public/
+server.cjs

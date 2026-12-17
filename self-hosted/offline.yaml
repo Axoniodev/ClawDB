@@ -1,0 +1,4 @@
+# Also isolate the ingress proxy. Tests now run inside the network.
+networks:
+  default:
+    internal: true

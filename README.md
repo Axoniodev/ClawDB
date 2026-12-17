@@ -16,6 +16,8 @@ The persistent memory layer AI agents can actually own.
 
 ClawDB is a production-grade memory runtime that unifies durable storage, semantic retrieval, branch/merge workflows, synchronization, reflection pipelines, and policy governance in one API and one operational surface — self-hosted or embedded, not rented from someone else's cloud.
 
+For a single-server dashboard, local accounts and scoped access for MCP clients, robots and applications, see [Axonio Self-Hosted](self-hosted/README.md). It builds independently with Docker Compose.
+
 ## Why ClawDB
 
 Most agent-memory tools on the market today (Mem0, Zep, Letta, and similar) are built as a **rented utility**: memory lives in someone else's cloud, under someone else's pricing, and serves a single agent in a single app. Stop paying, and the context goes with it.
